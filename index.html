@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <title>Calculator</title>
+  </head>
+  <body class="theme-1">
+    <div class="container">
+      <div class="calcToggle">
+        <div class="brandName">
+          <h3>calc</h3>
+        </div>
+
+        <div class="toggleContainer">
+          <div class="themeName"><h5>Theme</h5></div>
+          <div>
+            <div class="theme-toggle">
+              <span data-theme="1">1</span>
+              <span data-theme="2">2</span>
+              <span data-theme="3">3</span>
+            </div>
+            <!-- Toggle -->
+            <div class="toggle" id="toggle">
+              <div class="toggleBall" id="toggleBall"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="display" id="display"> </div>
+
+      <div class="buttons">
+        <button class="buttonStyling">7</button>
+        <button class="buttonStyling">8</button>
+        <button class="buttonStyling">9</button>
+        <button class="buttonStyling del">Del</button>
+
+        <button class="buttonStyling">4</button>
+        <button class="buttonStyling">5</button>
+        <button class="buttonStyling">6</button>
+        <button class="buttonStyling">+</button>
+
+        <button class="buttonStyling">1</button>
+        <button class="buttonStyling">2</button>
+        <button class="buttonStyling">3</button>
+        <button class="buttonStyling">-</button>
+
+        <button class="buttonStyling">.</button>
+        <button class="buttonStyling">0</button>
+        <button class="buttonStyling">/</button>
+        <button class="buttonStyling">*</button>
+
+        <button class="buttonStyling reset">RESET</button>
+        <button class="buttonStyling equal">=</button>
+      </div>
+    </div>
+
+
+    <script>
+       const display = document.getElementById("display");
+       const buttons = document.querySelector(".buttons");
+       const themeButtons = document.querySelectorAll("[data-theme]");
+       const toggleBall = document.getElementById("toggleBall");
+       const toggle = document.getElementById("toggle");
+       const body = document.body;
+
+
+      // =======================
+      // THEME LOGIC
+      // =======================
+
+      let currentTheme = 1;
+
+      // Function to update UI
+      function setTheme(theme) {
+        currentTheme = theme;
+
+        body.className = `theme-${theme}`;
+
+        const positions = {
+          1: "4px",
+          2: "30px",
+          3: "55px"
+        };
+
+        toggleBall.style.left = positions[theme];
+      }
+
+      // Click 1,2,3
+      themeButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const theme = Number(btn.getAttribute("data-theme"));
+          setTheme(theme);
+        });
+      });
+
+      // Click toggle switch
+      toggle.addEventListener("click", () => {
+        const nextTheme = currentTheme === 3 ? 1 : currentTheme + 1;
+        setTheme(nextTheme);
+      });
+
+
+        
+
+      
+
+  
+      // CALCULATOR LOGIC
+
+       buttons.addEventListener("click", (e) =>{
+         const value = e.target.textContent;
+
+         if(e.target.tagName !== "BUTTON") return;
+
+        //  Reset buttton
+        if(value === "RESET"){
+          display.textContent = "";
+          return;
+        }
+
+        // Del buttton
+        if(value === "Del"){
+          display.textContent = display.textContent.slice(0, -1);
+          return;
+        }
+
+        // Equal button
+        if(value === "="){
+          try{
+            display.textContent = eval(display.textContent);
+          }catch{
+            display.textContent = "Error";
+          }
+          return;
+        }
+        // DEFAULT (numbers and operators)
+        display.textContent += value;
+       })
+
+    </script>
+
+
+
+
+  </body>
+</html>
